@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Priya 💗</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: 'Comic Sans MS', cursive;
+        background: linear-gradient(to bottom, #ffb6c1, #ffc0cb);
+        text-align: center;
+        overflow: hidden;
+    }
+
+    .slide {
+        display: none;
+        height: 100vh;
+        width: 100%;
+        padding: 30px 15px;
+        box-sizing: border-box;
+    }
+
+    .slide.active {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+    }
+
+    h1 {
+        color: #ff1493;
+        font-size: clamp(2.2em, 5vw, 3em);
+        margin-bottom: 15px;
+        animation: pop 1.5s infinite alternate;
+    }
+
+    @keyframes pop {
+        from { transform: scale(1); }
+        to { transform: scale(1.05); }
+    }
+
+    p {
+        color: #c71585;
+        font-size: clamp(1em, 4vw, 1.2em);
+        max-width: 520px;
+        line-height: 1.6;
+    }
+
+    .cat {
+        font-size: 80px;
+        animation: jump 1s infinite alternate;
+        margin-bottom: 15px;
+    }
+
+    @keyframes jump {
+        from { transform: translateY(0); }
+        to { transform: translateY(-18px); }
+    }
+
+    .paw {
+        position: fixed;
+        top: 50%;
+        left: -80px;
+        font-size: 60px;
+        z-index: 10;
+        pointer-events: none;
+        opacity: 0;
+    }
+
+    .paw.animate {
+        animation: pawMove 0.8s ease-in-out forwards;
+    }
+
+    @keyframes pawMove {
+        0% {
+            left: -80px;
+            opacity: 1;
+            transform: rotate(-20deg);
+        }
+        100% {
+            left: 110%;
+            opacity: 0;
+            transform: rotate(20deg);
+        }
+    }
+
+    audio {
+        display: none;
+    }
+</style>
+</head>
+
+<body>
+
+<!-- Background Music -->
+<audio id="bgMusic" autoplay loop muted>
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<!-- Paw -->
+<div class="paw" id="paw">🐾</div>
+
+<!-- SLIDE 1 -->
+<div class="slide active">
+    <h1>🎉 Happy 19th Birthday 🎉</h1>
+    <div class="cat">🐱</div>
+    <p>
+        Hey Priya 💗<br>
+        Aaj apka din hai 😄<br>
+        Officially 19 and still cute, dramatic,<br>
+        and full of attitude ✨
+    </p>
+</div>
+
+<!-- SLIDE 2 -->
+<div class="slide">
+    <p>
+        Let’s be honest 😄<br>
+        Your true loves are:<br><br>
+        🍛 <strong>Biryani</strong> (no sharing 😤)<br>
+        ☕ <strong>Cuplate bhaiya ki coffee</strong> (addiction level 💯)<br>
+        🐱 Cats (obviously)<br><br>
+        May your life always have hot biryani,<br>
+        strong coffee, and zero problems 😌
+    </p>
+</div>
+
+<!-- SLIDE 3 -->
+<div class="slide">
+    <div class="cat">🐱💗</div>
+    <p>
+        Best-friend blessings time 🫂✨<br><br>
+        May you always be successful,<br>
+        always healthy and strong 💪<br>
+        Nothing ever makes you weak,<br>
+        stressed, or less confident 💖<br><br>
+        Stay crazy, stay kind,<br>
+        and stay exactly the Priya I love 😄<br><br>
+        Happy Birthday to u PRIYA 🎂💗
+    </p>
+</div>
+
+<script>
+    const slides = document.querySelectorAll(".slide");
+    const paw = document.getElementById("paw");
+    const music = document.getElementById("bgMusic");
+    let current = 0;
+
+    function nextSlide() {
+        paw.classList.remove("animate");
+        void paw.offsetWidth;
+        paw.classList.add("animate");
+
+        slides[current].classList.remove("active");
+        current = (current + 1) % slides.length;
+        slides[current].classList.add("active");
+    }
+
+    // Click anywhere → next slide
+    document.addEventListener("click", nextSlide);
+
+    // Music autoplay workaround
+    music.play().catch(() => {});
+    function enableSound() {
+        music.muted = false;
+        music.play().catch(() => {});
+        document.removeEventListener("click", enableSound);
+        document.removeEventListener("touchstart", enableSound);
+    }
+
+    document.addEventListener("click", enableSound);
+    document.addEventListener("touchstart", enableSound);
+</script>
+
+</body>
+</html>
